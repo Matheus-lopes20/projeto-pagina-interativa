@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Página com JavaScript (muita JS!)</title>
+    <link rel="stylesheet" href="./src/css/style.css" />
+    <link rel="stylesheet" href="./src/css/responsive.css" />
+</head>
+<body>
+    <div class="app">
+        <div class="card" role="application">
+            <div>
+                <header>
+                    <div
+                        style="width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#ffffff22,#00000022);display:flex;align-items:center;justify-content:center;font-weight:700">
+                        JS
+                    </div>
+                    
+                    <div>
+                        <h1>Sandbox — Muitos trechos de JavaScript</h1>
+                        <p class="lead">Clique, brinque e leia os comentários — toda a "mágica" está em JavaScript.</p>
+                    </div>
+                </header>
+
+                <main>
+                    <section class="section" id="contador">
+                        <h2>Contador persistente</h2>
+                        <div class="row" style="align-items:center">
+                            <button id="dec">–</button>
+                            <div style="min-width:120px;text-align:center"><strong id="count">0</strong></div>
+                            <button id="inc">+</button>
+                            <button id="reset">Reset</button>
+                        </div>
+                        <p style="margin-top:8px">O valor é salvo no <code>localStorage</code> e continua após atualizar
+                            a página.</p>
+                    </section>
+
+                    <section class="section" id="citações">
+                        <h2>Quote aleatório (fetch)</h2>
+                        <div style="display:flex;gap:8px;align-items:center">
+                            <button id="getQuote">Buscar citação</button>
+                            <select id="quotesource">
+                                <option value="https://api.quotable.io/random">Quotable</option>
+                                <option value="https://icanhazdadjoke.com/">Dad Joke</option>
+                            </select>
+                        </div>
+                        <div style="margin-top:10px"><em id="quoteText">Clique em "Buscar citação"</em></div>
+                    </section>
+
+                    <section class="section" id="calculadora">
+                        <h2>Calculadora</h2>
+                        <div style="display:flex;gap:8px">
+                            <input id="expr" placeholder="Ex: (12+3)/5*2"
+                                style="flex:1;padding:6px;border-radius:6px" />
+                            <button id="calc">=</button>
+                        </div>
+                        <div style="margin-top:8px">Resultado: <strong id="result">—</strong></div>
+                        <p style="font-size:0.85rem;opacity:0.9">Observação: aqui usamos <code>Function</code> por
+                            segurança em vez de <code>eval</code>.</p>
+                    </section>
+
+                    <section class="section" id="canvasSec">
+                        <h2>Canvas — Bola pulando (requestAnimationFrame)</h2>
+                        <canvas id="scene" width="600" height="180"
+                            style="max-width:100%;border-radius:8px;display:block"></canvas>
+                        <div style="margin-top:8px"><button id="toggleAnim">Parar</button></div>
+                    </section>
+
+                    <section class="section" id="domSection">
+                        <h2>DOM Dinâmico</h2>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap">
+                            <button id="addCard">Adicionar cartão</button>
+                            <button id="clearCards">Limpar</button>
+                        </div>
+                        <div id="cards"
+                            style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">
+                        </div>
+                    </section>
+
+                    <footer style="margin-top:8px">Dica: abra o console do navegador (F12) para ver logs e interagir com
+                        os objetos JS.</footer>
+                </main>
+            </div>
+
+            <aside>
+                <div class="widget">
+                    <h3>Ferramentas rápidas</h3>
+                    <p>Modo noturno automático</p>
+                    <label><input type="checkbox" id="autoTheme" checked /> Habilitar</label>
+                </div>
+
+                <div class="widget">
+                    <h3>Executar código</h3>
+                    <textarea id="userCode" rows="6" style="width:100%;border-radius:6px;padding:8px;">// Escreva código JS aqui. Ex:
+                      console.log('Olá do snippet');
+                    </textarea>
+                    <div style="display:flex;gap:8px;margin-top:8px"><button id="runCode">Executar</button><button
+                            id="clearLog">Limpar console</button></div>
+                    <pre id="log"
+                        style="height:120px;overflow:auto;background:#00000033;padding:8px;border-radius:6px;margin-top:8px"><code>// Saída aparecerá aqui</code></pre>
+                </div>
+
+                <div class="widget">
+                    <h3>Sobre</h3>
+                    <p style="font-size:0.9rem;opacity:0.9">Esta página é um exemplo educacional — foque em como o
+                        JavaScript controla a interface, interage com APIs, armazena dados e anima elementos.</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="./src/js/script.js"></script>
+</body>
+</html>
